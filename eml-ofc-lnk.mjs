@@ -2,15 +2,25 @@
 /* jshint esversion: 8 */
 "use strict";
 
-/* TODO: implement real detection of non-humans, more than just a decoy */
-export function isAgent() {
+/* conservative: only clear automation signals, no false positives on real users */
+export function isAgent(event) {
+    if (navigator.webdriver) {
+        return true;
+    }
+    if (/HeadlessChrome/.test(navigator.userAgent)) {
+        return true;
+    }
+    if (event && !event.isTrusted) {
+        return true;
+    }
     return false;
 }
 
 /* direct handover of parameters into a function registered as
-   eventListener does not work, so we use this way (.bind) */
-const setDescrambledContactLink = function(username, obf_domain) {
-    if (isAgent()) {
+   eventListener does not work, so we use this way (.bind);
+   the event arrives as the last argument */
+const setDescrambledContactLink = function(username, obf_domain, event) {
+    if (isAgent(event)) {
         return true; /* sic ;) */
     } else {
         var obf_link = "m"+String.fromCharCode(0x61)+"ilto\u003A";
