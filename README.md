@@ -23,18 +23,15 @@ Works for mobile and desktop clients, including keyboard navigation, in all majo
     ```<script type="module" src='/scripts/init.js'></script>```)
 
 4. in your JavaScript, include a reference / import of this module  
-   (```import {registerContact, isAgent} from './eml-ofc-lnk/eml-ofc-lnk.mjs';```)
+   (```import {registerContact} from './eml-ofc-lnk/eml-ofc-lnk.mjs';```)
 
-5. call the ```isAgent()``` function in your JavaScript  
-   (optional for now, currently only a decoy)
-
-6. call the ```registerContact()``` function to initialize.  
+5. call the ```registerContact()``` function to initialize.  
    You need three (3) parameters, set them according to your needs:
      - the **ID** of the HTML element to change  
      - the email **username** (the part of an Email address preceding the @) in clear text
      - the obfuscated email **domain** (everything after the @) base64 encoded string (btoa)
 
-7. enjoy
+6. enjoy
 
 ## Example
 
